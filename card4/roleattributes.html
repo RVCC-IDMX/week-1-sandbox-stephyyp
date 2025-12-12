@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>When and How to Use ARIA Role Attributes</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Shared styles for all knowledge cards -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <article class="kb-card">
+      <header class="kb-header">
+        <div class="kb-meta-row">
+          <span class="kb-pill kb-pill-category">accessibility</span>
+          <span class="kb-pill kb-pill-difficulty">Intermediate</span>
+          <span class="kb-pill kb-pill-date">2025-01-23</span>
+        </div>
+        <h1>When and How to Use ARIA Role Attributes</h1>
+        <p class="kb-author">Author: Stephanie Perdomo</p>
+      </header>
+
+      <section class="kb-section">
+        <h2>Explanation</h2>
+        <p>
+          ARIA (Accessible Rich Internet Applications) roles are used to communicate the purpose or behavior of an element
+          to assistive technologies like screen readers. Native HTML elements such as
+          <code>&lt;button&gt;</code>, <code>&lt;nav&gt;</code>, and <code>&lt;header&gt;</code> already include built-in semantics,
+          but generic elements like <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> do not. The
+          <code>role</code> attribute fills this gap by explicitly telling assistive tools what an element represents.
+          For example, adding <code>role="button"</code> or <code>role="navigation"</code> to an otherwise generic element
+          helps users understand how to interact with it.
+        </p>
+        <p>
+          However, ARIA should not be used as a replacement for semantic HTML when a native element already exists. A
+          <code>&lt;button&gt;</code> is almost always better than a <code>&lt;div role="button"&gt;</code>, because the
+          native element brings built-in keyboard behavior, accessibility semantics, and browser support. ARIA roles are
+          most powerful when used to enhance custom components or restore semantics that may have been lost due to heavy
+          styling or scripting.
+        </p>
+      </section>
+
+      <section class="kb-section">
+        <h2>When to Use</h2>
+        <ul class="kb-list">
+          <li>
+            <strong>Use ARIA roles</strong> when you build custom UI components that don’t have native semantic elements
+            (e.g., custom tabs, sliders, or dropdown menus).
+          </li>
+          <li>
+            <strong>Use <code>role</code></strong> to restore or reinforce semantics if JavaScript or CSS has removed
+            the default behavior or meaning of an element.
+          </li>
+          <li>
+            <strong>Avoid adding roles</strong> to elements that already provide the right semantics, such as
+            <code>&lt;button&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;header&gt;</code>, or
+            <code>&lt;input&gt;</code>.
+          </li>
+        </ul>
+      </section>
+
+      <section class="kb-section">
+        <h2>Example</h2>
+        <p>Here are two common uses of the <code>role</code> attribute:</p>
+
+        <pre><code>&lt;!-- Custom button using a div (only when necessary) --&gt;
+&lt;div role="button" tabindex="0" onclick="submitForm()"&gt;
+  Submit
+&lt;/div&gt;
+
+&lt;!-- Navigation landmark (role is optional because &lt;nav&gt; is semantic) --&gt;
+&lt;nav role="navigation"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;script&gt;
+  function submitForm() {
+    alert('Form would be submitted here!');
+  }
+&lt;/script&gt;
+</code></pre>
+
+        <p class="kb-note">
+          Note: Prefer native HTML elements whenever possible. Use ARIA roles mainly for custom components or to patch
+          lost semantics.
+        </p>
+      </section>
+
+      <footer class="kb-footer">
+        <p class="kb-source-label">Source</p>
+        <p>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles"
+             target="_blank" rel="noreferrer noopener">
+            MDN: ARIA Roles
+          </a>
+        </p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
